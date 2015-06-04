@@ -1,9 +1,36 @@
 ## ALPHA
 Both the actual implementation of PoshBuild and this wiki page are in a phase of active pre-release development, and subject to breaking change.
+
 ## Introduction
 XML documentation comments are a feature of C# and other .NET languages that allow structured documentation to be placed within or alongside source code. These comments are then parsed and merged into a single per-assembly XML file by the compiler (for example, the C# compiler). We call these "XmlDoc" files. PoshBuild is able to extract documentation and metadata from XmlDoc files when building MAML help files for PowerShell binary modules or snapins.
 
 Other tools such as [Sandcastle](https://github.com/EWSoftware/SHFB) also make use of XmlDoc comments. The way PoshBuild uses and specializes XmlDoc comments is intended to play reasonably well with other tools.
-## Writing XmlDoc comments for PoshBuild
-Note: This section is very much a work in progress, and is currently a rather terse reference only.
 
+## Writing XmlDoc comments for PoshBuild
+Note: The following sections are very much a work in progress, and currently a rather terse reference only.
+
+## PowerShell help items and their XmlDoc sources
+PowerShell | XmlDoc
+----- | -----
+cmd synopsis | class `<summary>`
+cmd description | class `<remarks>` (excludes child `<psnote>`)
+cmd notes | each note is a `<psnote>` within class `<remarks>`
+cmd examples | each example is a `<psexample>` within class `<example>`
+cmd outputs | each output type is a class `<psoutput>`
+cmd inputs | each input type is a class `<psinput>`
+cmd related links | each related link is a class `<psrelated>`
+param description | property `<summary>`
+param globbing | property `<psparameter>`, `@globbing` attribute
+
+## `<psnote>`
+
+* Must appear as children of class `<remarks>`
+* May contain one `<title>` child, which must be the first child. Populates `<maml:title>`.
+* The content of the class `<remarks>` not contained within `<psnote>` elements becomes the cmd description.
+
+## `<psexample>`
+
+* Must appear as children of class `<example>`
+* Must contain `<code>` as the first child, which populates `<dev:code>`. Do not include `PS C:\>` or similar - this is automatically written to `<maml:introduction>`.
+* Content after the `<code>` element forms the body of the example.
+* Example titles are automatically generated and numbered in document order.
