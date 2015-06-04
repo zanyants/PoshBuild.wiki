@@ -63,3 +63,17 @@ param globbing | property `<psparameter>`, `globbing` attribute
 * May contain a `parametersetname` attribute, value must be the name of the parameter set in which context the other `<psparameter>` attributes apply (just like using `ParameterSetName` property of a `[Parameter]` attribute).
 * More than one `<psparameter>` can be specified, with different `parametersetname` values.
 
+## Content
+
+The content of XmlDoc elements is processed as follows:
+
+* White space is always normalized. To create distinct paragraphs, place each paragraph within a `<para>` element. To create blank lines, use empty `<para \>` elements.
+* `<list>` elements are rendered quite nicely to plain text in a form inspired by Microsoft's own PowerShell cmdlet documentation. This has been developed against the list examples on the Sum method in this [Sandcastle test class](https://github.com/EWSoftware/SHFB/blob/master/TestCaseProject/TestClass.cs). Supporting list elements helps authors to write well-structured documentation that can also produce good output with other tools, such as Sandcastle.
+* `<see>` elements are replaced with a pretty form of the code member referenced by the `cref` attribute. `cref` attributes have complex processing, see below.
+* `<paramref>` and `<typenameref>` are replaced with the content of their `name` attribute.
+* `<seealso>` elements are removed.
+* All other elements are replaced with their inner text.
+
+### `<see>`
+
+* `cref` attributes have complex processing, see below. Note that the C# compiler recognises and attempts to resolve `cref` attributes on any element, not just `<see>` and `<seealso>` as might be expected. PoshBuild takes advantage of this with the `<psinput>` and `<psoutput>` elements.
