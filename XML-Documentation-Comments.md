@@ -69,11 +69,47 @@ The content of XmlDoc elements is processed as follows:
 
 * White space is always normalized. To create distinct paragraphs, place each paragraph within a `<para>` element. To create blank lines, use empty `<para \>` elements.
 * `<list>` elements are rendered quite nicely to plain text in a form inspired by Microsoft's own PowerShell cmdlet documentation. This has been developed against the list examples on the Sum method in this [Sandcastle test class](https://github.com/EWSoftware/SHFB/blob/master/TestCaseProject/TestClass.cs). Supporting list elements helps authors to write well-structured documentation that can also produce good output with other tools, such as Sandcastle.
-* `<see>` elements are replaced with a pretty form of the code member referenced by the `cref` attribute. `cref` attributes have complex processing, see below.
+* `<see .../>` elements are replaced with a code member signature based on the `cref` attribute. See below for more information.
 * `<paramref>` and `<typenameref>` are replaced with the content of their `name` attribute.
 * `<seealso>` elements are removed.
 * All other elements are replaced with their inner text.
 
-### `<see>`
+### `<see ... />`
+Note: See below for a table of pretty names.
+* `<see ... />` elements are replaced with a code member signature based on the `cref` attribute.
+* May contain a `psstyle` attribute that controls rendering. Valid values are as follows:
+   * `PrettyOrScopeContextual` (the default)
+      * Use the pretty name if there is one for the type, or the scope-contextual name. The scope-contextual name is the namespace-qualified name (like `Type.FullName`) on the fist use in the current scope, or the name without namespace qualification (like Type.Name) on subsequent uses in the current scope.
+   * `Full`
+      * Use the pretty name if there is one for the type, or the namespace-qualified name (like `Type.FullName`), regardless of previous use in the current scope.
+   * `ForceFull`
+      * Use the namespace-qualified name (like `Type.FullName`), even if a pretty name exists, and regardless of previous use in the current scope.
+* The idea of a 'scope' is to help reduce the repetition of lengthy, full type names after the first use of the type, within a chunk of documentation that a user might read in isolation. It's best understood by seeing it in action. If a `<see .../>` element renders to an abbreviated name when you don't want it to, add a `psstyle` attribute with value `Full` or `ForceFull`.
 
-* `cref` attributes have complex processing, see below. Note that the C# compiler recognises and attempts to resolve `cref` attributes on any element, not just `<see>` and `<seealso>` as might be expected. PoshBuild takes advantage of this with the `<psinput>` and `<psoutput>` elements.
+### Pretty Names
+
+C# Type | Pretty Name
+--- | ---
+`bool` | `bool`
+`byte` | `byte`
+`sbyte` | `sbyte`
+`char` | `char`
+`int` | `int`
+`decimal` | `decimal`
+`double` | `double`
+`float` | `single`
+`void` | `void`
+`string` | `string`
+`System.Collections.Hashtable` | `hashtable`
+`Int16` | `int16`
+`Int64` | `long`
+`UInt16` | `uint16`
+`UInt32` | `uint32`
+`UInt64` | `uint64`
+`System.Text.RegularExpressions.Regex` | `Regex`
+`System.Management.Automation.SwitchParameter` | `SwitchParameter`
+`System.Management.Automation.Language.NullString` | `NullString`
+`System.Management.Automation.ScriptBlock` | `ScriptBlock`
+`System.Collections.IEnumerable` | `IEnumerable`
+`System.Collections.Generic.IEnumerable<T>` | `IEnumerable[T]`
+Other types in the `System` namespace | The unqualified type name
