@@ -128,5 +128,6 @@ Note: 'compiler' refers to the C# or other .NET language compiler that generates
 
 * Your project should compile without any warnings or errors relating to XML comments, especially those related to XML structure issues (missing closing tags etc) or `cref` code reference resolution.
 * Malformed or unresolved `cref` attributes may produce incomplete or erroneous MAML documentation.
-* Be aware that the compiler generally does not attempt to verify explicitly qualified `cref` identifiers - that is, where a letter-colon prefix is used (eg, `T:System.String`). Invalid explicit identifiers may not generate a compiler warning, and will not be considered for refactoring (eg, update when a code element is renamed) - and as such are generally best avoided if possible.
-* Explicit `cref` qualification is often used to disambiguate between a type and a property named the same as a type - in this case, using the full namespace and type name (without a letter-colon prefix) can achieve the disambiguation.
+* Be aware that the compiler generally does not attempt to verify explicitly specified `cref` identifiers - that is, where a letter-colon prefix is used (eg, `T:System.String`). Invalid explicit identifiers may not generate a compiler warning, and will not be considered for refactoring (eg, update when a code element is renamed) - and as such are generally best avoided if possible.
+* Explicit `cref` specification is often used to disambiguate between a type and a property named the same as a type - in this case, using the full namespace and type name (without a letter-colon prefix) can achieve the disambiguation.
+* Explicitly specified `cref` identifiers must always be fully qualified. For example, use `P:System.String.Length`, not `P:String.Length`.
