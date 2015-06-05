@@ -121,3 +121,12 @@ Some XmlDoc documentation for base classes of a cmdlet will be processed. The in
 * `<psnote>` and `<psrelated>`
 
 If a base type is not in the same assembly as the cmdlet type, PoshBuild will try to locate an XmlDoc file alongside the resolved assembly, named as the assembly file but with the extension changed to ".xml".
+
+## XML Comments Best Practices
+
+Note: 'compiler' refers to the C# or other .NET language compiler that generates the XmlDoc documentation file.
+
+* Your project should compile without any warnings or errors relating to XML comments, especially those related to XML structure issues (missing closing tags etc) or `cref` code reference resolution.
+* Malformed or unresolved `cref` attributes may produce incomplete or erroneous MAML documentation.
+* Be aware that the compiler generally does not attempt to verify explicitly qualified `cref` identifiers - that is, where a letter-colon prefix is used (eg, `T:System.String`). Invalid explicit identifiers may not generate a compiler warning, and will not be considered for refactoring (eg, update when a code element is renamed) - and as such are generally best avoided if possible.
+* Explicit `cref` qualification is often used to disambiguate between a type and a property named the same as a type - in this case, using the full namespace and type name (without a letter-colon prefix) can achieve the disambiguation.
