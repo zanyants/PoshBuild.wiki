@@ -85,6 +85,20 @@ Note: See below for a table of pretty names.
    * `ForceFull`
       * Use the namespace-qualified name (like `Type.FullName`), even if a pretty name exists, and regardless of previous use in the current scope.
 * The idea of a 'scope' is to help reduce the repetition of lengthy, full type names after the first use of the type, within a chunk of documentation that a user might read in isolation. It's best understood by seeing it in action. If a `<see>` element renders to an abbreviated name when you don't want it to, add a `psstyle` attribute with value `Full` or `ForceFull`.
+* References to types that are cmdlets are rendered as `Verb-Noun`, taken from the [Cmdlet] attribute. Use `psstyle="ForceFull"` if you want the actual full type name. For example:
+
+  `The <see cref="GetSomethingCommand"/> cmdlet does something.`
+
+  will be rendered as:
+
+  `The Get-Something cmdlet does something.`
+* References to properties that are parameters of a cmdlet type are rendered as just the unqualified property name. Use `psstyle="ForceFull"` if you want the actual fully-qualified property name. For example:
+
+  `Use the <see cref="GetSomethingCommand.Strict"/> parameter to enforce strictness.`
+
+  will be rendered as:
+
+  `Use the Strict parameter to enforce strictness.`
 
 ### Pretty Names
 
