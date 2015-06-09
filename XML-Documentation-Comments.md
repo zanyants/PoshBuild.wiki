@@ -136,6 +136,41 @@ Some XmlDoc documentation for base classes of a cmdlet will be processed. The in
 
 If a base type is not in the same assembly as the cmdlet type, PoshBuild will try to locate an XmlDoc file alongside the resolved assembly, named as the assembly file but with the extension changed to ".xml".
 
+### `<psoverride cref='...'>`
+
+* A derived type may override certain documentation for a base type. At present this is limited to parameter descriptions. This feature allows derived-class-specific wording to be used. 
+* Must appear at class level (eg, as a sibling of class `<summary>`).
+* Must have a `cref` attribute that references the code element for which documentation is being overridden - typically a parameter property of a base class.
+* Child elements provide the overriding documentation.
+
+Example (shorthand C#):
+
+    public class MyBase : Cmdlet
+    {
+      /// <summary>
+      /// Specifies the files.
+      /// </summary>
+      [Parameter]
+      public string[] Path { get; set; }
+
+      // ...
+    }
+
+    /// <summary>
+    /// The <see cref='MyExportCommand'/> cmdlet writes objects to FancyFormat files.
+    /// </summary>
+    /// <psoverride cref='MyBase.Path'>
+    /// <summary>
+    /// Specifies the FancyFormat files to write.
+    /// </summary>
+    /// </psoverride>
+    [Cmdlet(...)]
+    public class MyExportCommand : MyBase
+    {
+      // ...
+    }
+
+
 ## XML Comments Best Practices
 
 Note: 'compiler' refers to the C# or other .NET language compiler that generates the XmlDoc documentation file.
