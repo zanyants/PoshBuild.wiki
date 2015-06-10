@@ -155,11 +155,11 @@ If a base type is not in the same assembly as the cmdlet type, PoshBuild will tr
 
    When `tag` and `span` are specified or implied, the `select` expression is built as follows, where capitalised tokens are replaced with the corresponding specified or implied attribute value:
 
-   `TAG\span[@name='SPAN']\node()`
+   `TAG/span[@name='SPAN']/node()`
 
    And likewise, when only `tag` is specified or implied:
 
-   `TAG\node()`
+   `TAG/node()`
 
 
 **Example for `<psoverride>` and `<psinclude>` (shorthand C#):**
