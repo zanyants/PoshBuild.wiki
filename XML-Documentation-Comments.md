@@ -136,14 +136,33 @@ Some XmlDoc documentation for base classes of a cmdlet will be processed. The in
 
 If a base type is not in the same assembly as the cmdlet type, PoshBuild will try to locate an XmlDoc file alongside the resolved assembly, named as the assembly file but with the extension changed to ".xml".
 
-### `<psoverride cref='...'>`
+### `<psoverride>`
 
 * A derived type may override certain documentation for a base type. At present this is limited to parameter descriptions. This feature allows derived-class-specific wording to be used. 
 * Must appear at class level (eg, as a sibling of class `<summary>`).
 * Must have a `cref` attribute that references the code element for which documentation is being overridden - typically a parameter property of a base class.
 * Child elements provide the overriding documentation.
 
-Example (shorthand C#):
+### `<psinclude>`
+
+* Similar to the compiler-supported `<include>` element, but rather than specifying a file from which content should be copied, `<psinclude>` uses a `cref` attribute to specify the code member from which documentation content should be copied.
+* Must have an explicit or implied `cref` attribute specifying the code member from which documentation content should be copied. If not explicitly specified, the `cref` attribute is implied according to the following rules:
+   1. If the `<psinclude>` is within a `<psoverride>`, the `cref` from the `<psoverride>` element is used.
+* Must have an explicit or implied `select` attribute which is an XPath 1.0 expression that selects the nodes to be copied. The XPath expression is applied to the compiled-generated XmlDoc file, and is relative to the `<member>` element corresponding to the `cref` attribute. The expression should evaluate to a nodeset. If not explicitly specified, the `select` attribute is implied/calculated according to the following rules:
+   1. Must have an explicit or implied `tag` attribute, specifying the name of the child of the `<member>` from which content should be copied, for example `summary`. If not explicitly specified, the `tag` attribute is implied according to the following rules:
+      1. If the `<psinclude>` is within a `<psoverride>`, the name of the ancestor which is a child of `<psoverride>` is used. In effect, this means that if you use `<psinclude>` within a `<psoverride>` without an explict `tag` attribute, documentation will be copied from the same tag as the one being overriden.
+   2. May have a `span` attribute, corresponding to the `name` attribute of a `<span>` element demarking a section of content.
+
+   When `tag` and `span` are specified or implied, the `select` expression is built as follows, where capitalised tokens are replaced with the corresponding specified or implied attribute value:
+
+   `TAG\span[@name='SPAN']\node()`
+
+   And likewise, when only `tag` is specified or implied:
+
+   `TAG\node()`
+
+
+**Example for `<psoverride>` and `<psinclude>` (shorthand C#):**
 
     public class MyBase : Cmdlet
     {
