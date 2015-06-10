@@ -166,25 +166,32 @@ If a base type is not in the same assembly as the cmdlet type, PoshBuild will tr
 
     public class MyBase : Cmdlet
     {
-      /// <summary>
-      /// Specifies the files.
-      /// </summary>
       [Parameter]
       public string[] Path { get; set; }
+
+      /// <summary>
+      /// Specifies the files.
+      /// <span name="common">Unlike <see cref="Path"/>, the value of the <see cref="LiteralPath"/> parameter is used exactly as it is typed.
+      /// No characters are interpreted as wildcards. If the path includes escape characters, enclose it in single
+      /// quotation marks. Single quotation marks tell PowerShell not to interpret any characters as escape
+      /// sequences.</span>
+      /// </summary>
+      [Parameter]
+      public string[] LiteralPath { get; set; }
 
       // ...
     }
 
     /// <summary>
-    /// The <see cref='MyExportCommand'/> cmdlet writes objects to FancyFormat files.
+    /// The <see cref='MyImportCommand'/> cmdlet creates Foo objects from FooFormat files.
     /// </summary>
-    /// <psoverride cref='MyBase.Path'>
+    /// <psoverride cref='MyBase.LiteralPath'>
     /// <summary>
-    /// Specifies the FancyFormat files to write.
+    /// Specifies the FooFormat files to read. <psinclude span="common"/>
     /// </summary>
     /// </psoverride>
     [Cmdlet(...)]
-    public class MyExportCommand : MyBase
+    public class MyImportCommand : MyBase
     {
       // ...
     }
